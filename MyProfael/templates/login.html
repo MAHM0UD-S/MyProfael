@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول | مكتبة محمود</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <nav class="navbar">
+        <a href="/" class="logo" style="text-decoration: none; color: white;">مكتبة محمود</a>
+
+        <ul class="nav-links">
+            <li><a href="/contact">اطلب كتاباً</a></li>
+
+            {% if current_user.is_authenticated %}
+            <li><a href="/my-messages">رسائلي</a></li>
+
+            <li class="user-container">
+                <div class="user-info-chip">
+                    <span class="user-name">{{ current_user.name }}</span>
+                    {% if current_user.is_admin %}
+                    <a href="/admin" class="admin-badge">الأدمن</a>
+                    {% endif %}
+                    <a href="/logout" class="logout-link">خروج</a>
+                </div>
+            </li>
+            {% else %}
+            <li><a href="/login">دخول</a></li>
+            <li><a href="/signup">حساب جديد</a></li>
+            {% endif %}
+
+            <li><button id="theme-btn" class="theme-toggle">تبديل الوضع</button></li>
+        </ul>
+    </nav>
+
+    <div class="auth-container">
+        <div class="auth-card">
+            <h2>تسجيل الدخول</h2>
+            <p style="color: var(--text-muted); margin-bottom: 20px;">مرحباً بك مجدداً في مكتبتك الرقمية.</p>
+
+            <form method="POST">
+                <input type="email" name="email" placeholder="البريد الإلكتروني" required>
+                <input type="password" name="password" placeholder="كلمة المرور" required>
+                <button type="submit" class="auth-btn">دخول</button>
+            </form>
+
+            <p style="margin-top: 15px;">ليس لديك حساب؟ <a href="/signup"
+                    style="color: var(--accent); text-decoration: none;">أنشئ حساباً الآن</a></p>
+        </div>
+    </div>
+
+    <script>
+        const btn = document.getElementById("theme-btn");
+        const body = document.body;
+
+        // التأكد من الثيم المختار سابقاً
+        if (localStorage.getItem("theme") === "dark") {
+            body.classList.add("dark-theme");
+        }
+
+        btn.addEventListener("click", () => {
+            body.classList.toggle("dark-theme");
+            // حفظ الاختيار في المتصفح
+            const theme = body.classList.contains("dark-theme") ? "dark" : "light";
+            localStorage.setItem("theme", theme);
+        });
+    </script>
+</body>
+
+</html>

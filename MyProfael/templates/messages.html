@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رسائلي | مكتبة محمود</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <nav class="navbar">
+        <a href="/" class="logo" style="text-decoration: none; color: white;">مكتبة محمود</a>
+        <ul class="nav-links">
+            <li><a href="/contact">اطلب كتاباً</a></li>
+            <li><a href="/my-messages">رسائلي</a></li>
+            <li class="user-container">
+                <div class="user-info-chip">
+                    <span class="user-name">{{ current_user.name }}</span>
+                    <a href="/logout" class="logout-link">خروج</a>
+                </div>
+            </li>
+            <li><button id="theme-btn" class="theme-toggle">تبديل الوضع</button></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h2 style="text-align: center; margin-bottom: 35px;">صندوق الرسائل والردود</h2>
+
+        <div class="messages-grid">
+            {% for msg in messages %}
+            <div class="book-card"
+                style="width: 100%; text-align: right; margin-bottom: 20px; display: block; padding: 25px;">
+                <p style="font-size: 1.1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 10px;">
+                    <strong>رسالتك:</strong> {{ msg.content }}
+                </p>
+
+                {% if msg.reply %}
+                <div
+                    style="background-color: var(--bg-color); padding: 15px; border-radius: 8px; border-right: 5px solid var(--accent); margin-top: 15px;">
+                    <p style="color: var(--accent); margin: 0;"><strong>رد المكتبة:</strong> {{ msg.reply }}</p>
+                </div>
+                {% else %}
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 10px;">(الرسالة قيد المراجعة، سيظهر
+                    الرد هنا فور كتابته من قبل الأدمن)</p>
+                {% endif %}
+            </div>
+            {% else %}
+            <div style="text-align: center; padding: 50px;">
+                <p style="color: var(--text-muted); font-size: 1.2rem;">ليس لديك أي رسائل سابقة.</p>
+                <a href="/contact" class="buy-btn" style="display: inline-block; width: auto; padding: 10px 30px;">أرسل
+                    أول رسالة الآن</a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <script>
+        const btn = document.getElementById("theme-btn");
+        if (localStorage.getItem("theme") === "dark") document.body.classList.add("dark-theme");
+        btn.addEventListener("click", () => {
+            document.body.classList.toggle("dark-theme");
+            localStorage.setItem("theme", document.body.classList.contains("dark-theme") ? "dark" : "light");
+        });
+    </script>
+</body>
+
+</html>

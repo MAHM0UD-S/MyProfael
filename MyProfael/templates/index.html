@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مكتبة محمود | المنصة الرقمية</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="/" class="logo" style="text-decoration: none; color: white;">مكتبة محمود</a>
+        <ul class="nav-links">
+            <li><a href="/contact">اطلب كتاباً</a></li>
+            {% if current_user.is_authenticated %}
+            <li><a href="/my-messages">رسائلي</a></li>
+            <li class="user-container">
+                <div class="user-info-chip">
+                    <span class="user-name">{{ current_user.name }}</span>
+                    {% if current_user.is_admin %}
+                    <a href="/admin" class="admin-badge">الأدمن</a>
+                    {% endif %}
+                    <a href="/logout" class="logout-link">خروج</a>
+                </div>
+            </li>
+            {% else %}
+            <li><a href="/login">دخول</a></li>
+            <li><a href="/signup">حساب جديد</a></li>
+            {% endif %}
+            <li><button id="theme-btn" class="theme-toggle">تبديل الوضع</button></li>
+        </ul>
+    </nav>
+
+    <header class="hero-section">
+        <h1>مكتبة محمود الرقمية</h1>
+        <p>ابحث عن كتابك المفضل بين مئات العناوين المتاحة للقراءة والتحميل.</p>
+        <div class="search-container">
+            <form action="/" method="GET" class="search-form">
+                <input type="text" name="search" placeholder="ابحث باسم الكتاب، المؤلف، أو الموضوع..."
+                    value="{{ search_query }}">
+                <button type="submit" class="search-btn">بحث</button>
+            </form>
+        </div>
+    </header>
+
+    <div class="container">
+        {% if search_active %}
+        <section class="dynamic-section">
+            <h2 class="section-title"><i class="fas fa-search"></i> نتائج البحث عن: "{{ search_query }}"</h2>
+            <div class="books-grid">
+                {% for book in search_results %}
+                <div class="book-card">
+                    <img src="{{ url_for('static', filename='images/' + book.image) }}" alt="{{ book.title }}">
+                    <div class="book-info">
+                        <h3>{{ book.title }}</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">المؤلف: {{ book.author }}</p>
+                        <p class="desc">{{ book.desc }}</p>
+                        <a href="{{ book.read_url }}" class="buy-btn">تفاصيل وتحميل الكتاب</a>
+                    </div>
+                </div>
+                {% else %}
+                <p
+                    style="text-align: center; color: var(--text-muted); width: 100%; font-size: 1.2rem; margin-top: 20px;">
+                    عذراً، لم نجد أي كتاب يطابق بحثك.</p>
+                {% endfor %}
+            </div>
+        </section>
+
+        {% else %}
+        <section class="dynamic-section">
+            <h2 class="section-title"><i class="fas fa-star"></i> ترشيحات المكتبة</h2>
+            <div class="books-grid">
+                {% for book in featured %}
+                <div class="book-card">
+                    <img src="{{ url_for('static', filename='images/' + book.image) }}" alt="{{ book.title }}">
+                    <div class="book-info">
+                        <h3>{{ book.title }}</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">المؤلف: {{ book.author }}</p>
+                        <p class="desc">{{ book.desc }}</p>
+                        <a href="{{ book.read_url }}" class="buy-btn">تفاصيل وتحميل الكتاب</a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="dynamic-section">
+            <h2 class="section-title"><i class="fas fa-clock"></i> أضيف حديثاً</h2>
+            <div class="books-grid">
+                {% for book in recent %}
+                <div class="book-card">
+                    <img src="{{ url_for('static', filename='images/' + book.image) }}" alt="{{ book.title }}">
+                    <div class="book-info">
+                        <h3>{{ book.title }}</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">المؤلف: {{ book.author }}</p>
+                        <p class="desc">{{ book.desc }}</p>
+                        <a href="{{ book.read_url }}" class="buy-btn">تفاصيل وتحميل الكتاب</a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="dynamic-section">
+            <h2 class="section-title"><i class="fas fa-fire"></i> الأكثر قراءة</h2>
+            <div class="books-grid">
+                {% for book in most_read %}
+                <div class="book-card">
+                    <img src="{{ url_for('static', filename='images/' + book.image) }}" alt="{{ book.title }}">
+                    <div class="book-info">
+                        <h3>{{ book.title }}</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">المؤلف: {{ book.author }}</p>
+                        <p class="desc">{{ book.desc }}</p>
+                        <a href="{{ book.read_url }}" class="buy-btn">تفاصيل وتحميل الكتاب</a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>مكتبة محمود</h3>
+                <p>منصتك للقراءة وتحميل الكتب الرقمية بسهولة.</p>
+            </div>
+            <div class="footer-section">
+                <p>📞 01156249653</p>
+                <p>✉️ mahmoud33safwat@gmail.com</p>
+            </div>
+            <div class="footer-section">
+                <div class="social-icons">
+                    <a href="#" title="فيسبوك"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" title="إنستجرام"><i class="fab fa-instagram"></i></a>
+                    <a href="#" title="تويتر"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 مكتبة محمود الرقمية</p>
+        </div>
+    </footer>
+
+    <script>
+        const btn = document.getElementById("theme-btn");
+        const body = document.body;
+        if (localStorage.getItem("theme") === "dark") body.classList.add("dark-theme");
+        btn.addEventListener("click", function () {
+            body.classList.toggle("dark-theme");
+            localStorage.setItem("theme", body.classList.contains("dark-theme") ? "dark" : "light");
+        });
+    </script>
+</body>
+
+</html>

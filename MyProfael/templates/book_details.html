@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ book.title }} | مكتبة محمود</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .book-details-container {
+            display: flex;
+            gap: 40px;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            margin-top: 30px;
+            align-items: flex-start;
+        }
+
+        .book-cover img {
+            width: 280px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .book-info-full {
+            flex: 1;
+            text-align: right;
+        }
+
+        .book-meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+            background: var(--bg-color);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .meta-item {
+            font-size: 0.9rem;
+            color: var(--text-main);
+        }
+
+        .meta-item span {
+            color: var(--accent);
+            font-weight: bold;
+            display: block;
+            margin-top: 5px;
+        }
+
+        .parts-section {
+            margin-top: 35px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 25px;
+        }
+
+        .parts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .part-btn {
+            background: var(--card-bg);
+            border: 2px solid var(--accent);
+            color: var(--accent);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .part-btn:hover {
+            background: var(--accent);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(56, 189, 248, 0.3);
+        }
+
+        .part-btn i {
+            font-size: 1.5rem;
+        }
+
+        /* تنسيقات قارئ الـ PDF الداخلي */
+        #pdf-viewer-section {
+            display: none;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 3px dashed var(--accent);
+            text-align: center;
+        }
+
+        #pdf-frame {
+            width: 100%;
+            height: 85vh;
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            margin-top: 20px;
+            background-color: #fff;
+        }
+
+        @media (max-width: 768px) {
+            .book-details-container {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                padding: 20px;
+            }
+
+            .book-info-full {
+                text-align: center;
+                width: 100%;
+            }
+
+            #pdf-frame {
+                height: 60vh;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <a href="/" class="logo" style="text-decoration: none; color: white;">مكتبة محمود</a>
+        <ul class="nav-links">
+            <li><a href="/contact">اطلب كتاباً</a></li>
+            {% if current_user.is_authenticated %}
+            <li><a href="/my-messages">رسائلي</a></li>
+            <li class="user-container">
+                <div class="user-info-chip">
+                    <span class="user-name">{{ current_user.name }}</span>
+                    <a href="/logout" class="logout-link">خروج</a>
+                </div>
+            </li>
+            {% endif %}
+            <li><button id="theme-btn" class="theme-toggle">تبديل الوضع</button></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div class="book-details-container">
+            <div class="book-cover">
+                <img src="{{ url_for('static', filename='images/' + book.image) }}" alt="{{ book.title }}">
+            </div>
+
+            <div class="book-info-full">
+                <h1 style="margin: 0; color: var(--accent);">{{ book.title }}</h1>
+                <p style="color: var(--text-muted); margin-top: 10px;">بواسطة: <strong>{{ book.author }}</strong></p>
+
+                <div class="book-meta-grid">
+                    <div class="meta-item">الناشر <span>{{ book.publisher }}</span></div>
+                    <div class="meta-item">سنة النشر <span>{{ book.release_year }}</span></div>
+                    <div class="meta-item">اللغة <span>العربية</span></div>
+                    <div class="meta-item">الصيغة <span>{{ book.format }}</span></div>
+                </div>
+
+                <h3>عن الكتاب:</h3>
+                <p style="line-height: 1.8; color: var(--text-main);">{{ book.desc }}</p>
+
+                <div class="parts-section">
+                    <h3 style="color: var(--text-main);"><i class="fas fa-book-reader"></i> اختر الجزء للقراءة الآن</h3>
+                    <div class="parts-grid">
+                        {% for part in book.parts %}
+                        <a href="javascript:void(0)"
+                            onclick="openPDF('/static/uploads/{{ part.filename }}', '{{ part.title }}')"
+                            class="part-btn">
+                            <i class="fas fa-book-open"></i>
+                            اقرأ {{ part.title }}
+                        </a>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="pdf-viewer-section">
+            <h2 style="color: var(--accent);"><i class="fas fa-glasses"></i> وضع القراءة: <span
+                    id="current-part-title"></span></h2>
+            <iframe id="pdf-frame"></iframe>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <p>📞 01156249653</p>
+                <p>✉️ mahmoud33safwat@gmail.com</p>
+            </div>
+            <div class="footer-section">
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 مكتبة محمود الرقمية</p>
+        </div>
+    </footer>
+
+    <script>
+        const btn = document.getElementById("theme-btn");
+        if (localStorage.getItem("theme") === "dark") document.body.classList.add("dark-theme");
+        btn.addEventListener("click", () => {
+            document.body.classList.toggle("dark-theme");
+            localStorage.setItem("theme", document.body.classList.contains("dark-theme") ? "dark" : "light");
+        });
+
+        function openPDF(pdfUrl, partTitle) {
+            const viewerSection = document.getElementById('pdf-viewer-section');
+            const iframe = document.getElementById('pdf-frame');
+
+            viewerSection.style.display = 'block';
+
+            const fullUrl = window.location.origin + pdfUrl;
+
+            iframe.src = fullUrl;  // 👈 مهم جدًا
+
+            document.getElementById('current-part-title').innerText = partTitle;
+            viewerSection.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+
+</html>

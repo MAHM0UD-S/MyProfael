@@ -1,0 +1,341 @@
+:root {
+    --bg-color: #f4f4f9;
+    --card-bg: #ffffff;
+    --text-main: #333333;
+    --text-muted: #7f8c8d;
+    --navbar-bg: #2c3e50;
+    --hero-gradient: linear-gradient(135deg, #2c3e50, #3498db);
+    --accent: #3498db;
+    --border-color: #dddddd;
+}
+
+body.dark-theme {
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --navbar-bg: #020617;
+    --hero-gradient: linear-gradient(135deg, #020617, #1e293b);
+    --accent: #38bdf8;
+    --border-color: #334155;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    margin: 0;
+    transition: 0.3s;
+}
+
+.navbar {
+    background-color: var(--navbar-bg);
+    padding: 15px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.nav-links a { color: white; text-decoration: none; transition: 0.3s; }
+.nav-links a:hover { color: var(--accent); }
+
+/* User Chip Style */
+.user-info-chip {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 5px 15px;
+    border-radius: 30px;
+    border: 1px solid var(--border-color);
+}
+
+.user-name { font-weight: bold; color: var(--accent); }
+.admin-badge { background: #f1c40f; color: #000 !important; padding: 2px 8px; border-radius: 5px; font-size: 0.8rem; }
+.logout-link { color: #e74c3c !important; border-right: 1px solid var(--border-color); padding-right: 10px; }
+
+.theme-toggle {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.hero-section {
+    background: var(--hero-gradient);
+    color: white;
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.hero-btn {
+    background-color: #e74c3c;
+    color: white;
+    padding: 12px 30px;
+    text-decoration: none;
+    border-radius: 25px;
+    display: inline-block;
+    margin-top: 20px;
+}
+
+.container { max-width: 1100px; margin: 0 auto; padding: 40px 20px; }
+
+/* Store Cards */
+.books-grid { display: flex; flex-wrap: wrap; gap: 25px; justify-content: center; }
+.book-card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    width: 280px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.book-card img { width: 100%; height: 300px; object-fit: cover; border-radius: 8px; }
+.price { color: var(--accent); font-weight: bold; font-size: 1.2rem; margin: 10px 0; }
+/* تنسيق الوصف الجديد (لغينا الطول الثابت عشان الكلام يظهر كله) */
+.desc { 
+    color: var(--text-muted); 
+    font-size: 0.95rem;      
+    line-height: 1.7;        
+    margin: 15px 0;          
+    text-align: right;       
+}
+
+/* تظبيط النصوص جوه الكارت عشان تبقى يمين */
+.book-info {
+    text-align: right;
+    padding-top: 10px;
+}
+
+.book-info h3 {
+    margin-bottom: 5px;
+    color: var(--accent);
+}
+
+/* تنسيق الزرار الجديد (تصنيتر وحل مشكلة الخروج بره الكارت) */
+.buy-btn {
+    background: var(--hero-gradient);
+    color: white;
+    border: none;
+    padding: 12px 10px;
+    width: 100%;
+    box-sizing: border-box; /* الخاصية دي اللي بتمنع الزرار يخرج بره الكارت */
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 15px;
+    text-align: center; /* توسيط الكلام جوه الزرار */
+    display: block;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.buy-btn:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+
+/* Auth Pages */
+.auth-container { display: flex; justify-content: center; min-height: 80vh; align-items: center; }
+.auth-card { background: var(--card-bg); padding: 40px; border-radius: 12px; width: 100%; max-width: 400px; text-align: center; }
+.auth-card input, .auth-card textarea { width: 100%; padding: 12px; margin-bottom: 15px; background: var(--bg-color); color: var(--text-main); border: 1px solid var(--border-color); border-radius: 8px; box-sizing: border-box; }
+.auth-btn { width: 100%; padding: 12px; background: var(--hero-gradient); color: white; border: none; border-radius: 8px; cursor: pointer; }
+/* تنسيقات شريط البحث */
+.search-container {
+    max-width: 600px;
+    margin: 30px auto 0;
+}
+
+.search-form {
+    display: flex;
+    gap: 10px;
+    background: white;
+    padding: 8px;
+    border-radius: 50px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.dark-theme .search-form {
+    background: var(--card-bg);
+}
+
+.search-form input {
+    flex: 1;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 50px;
+    font-size: 1rem;
+    outline: none;
+    background: transparent;
+    color: var(--text-main);
+}
+
+.search-btn {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 10px 30px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.search-btn:hover {
+    background: #2980b9;
+}
+/* تنسيقات الفوتر (الجزء السفلي) */
+/* فوتر أصغر وأكثر بساطة */
+.site-footer {
+    background-color: var(--navbar-bg);
+    color: white;
+    padding: 20px 0 10px; /* تقليل الحشو العلوي والسفلي */
+    margin-top: 40px;
+    border-top: 2px solid var(--accent);
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-around;
+    align-items: center; /* توسيط العناصر عمودياً */
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+    gap: 15px;
+}
+
+.footer-section h3 {
+    color: var(--accent);
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+}
+
+.footer-section p {
+    margin: 5px 0;
+    font-size: 0.9rem;
+}
+
+/* تنسيق الأيقونات الدائرية */
+.social-icons a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border-radius: 50%; /* جعلها دائرية */
+    margin-right: 8px;
+    transition: 0.3s;
+    text-decoration: none;
+}
+
+.social-icons a:hover {
+    background: var(--accent);
+    transform: translateY(-3px);
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 15px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+/* --- التعديلات المخصصة للموبايل والشاشات الصغيرة --- */
+/* --- التعديلات المخصصة للموبايل (الحفاظ على المظهر الأفقي) --- */
+/* --- التنسيق الموحد للموبايل (نفس فخامة الكمبيوتر) --- */
+@media (max-width: 768px) {
+    
+    /* 1. الناف بار: سطر واحد مريح للعين */
+    .navbar {
+        flex-direction: row !important; /* إجبار السطر الواحد */
+        justify-content: space-between;
+        padding: 10px 15px;
+        gap: 10px;
+    }
+
+    .logo {
+        font-size: 1.2rem;
+        white-space: nowrap; /* منع اللوجو من النزول سطر جديد */
+    }
+
+    .nav-links {
+        display: flex;
+        flex-direction: row !important;
+        gap: 10px;
+        margin: 0;
+    }
+
+    .nav-links a {
+        font-size: 0.8rem;
+        white-space: nowrap;
+    }
+
+    /* 2. السيرش (البحث): شكل الكبسولة الأفقي */
+    .hero-section {
+        padding: 50px 15px; /* تقليل الزحمة الرأسية */
+    }
+
+    .search-container {
+        display: flex;
+        flex-direction: row;
+        background: white;
+        border-radius: 50px; /* جعلها كبسولة مثل الكمبيوتر */
+        padding: 4px; /* مسافة داخلية صغيرة جداً للزرار */
+        width: 100%;
+        max-width: 450px; /* أقصى عرض على الموبايل */
+        margin: 20px auto 0;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    }
+
+    .search-form {
+        display: flex;
+        flex-direction: row !important; /* إجبار المربع والزر بجانب بعضهما */
+        width: 100%;
+        align-items: center;
+    }
+
+    .search-form input {
+        flex: 1; /* المربع ياخد باقي المساحة */
+        padding: 10px 15px;
+        font-size: 0.85rem;
+        border: none !important;
+        background: transparent;
+        outline: none;
+    }
+
+    .search-btn {
+        width: auto !important;
+        padding: 8px 18px;
+        font-size: 0.8rem;
+        border-radius: 40px !important; /* زر دائري داخلي */
+        background: var(--hero-gradient);
+        color: white;
+        margin: 0 !important;
+        white-space: nowrap;
+    }
+
+    /* إخفاء النصوص الطويلة في الأزرار إذا ضاقت الشاشة جداً */
+    @media (max-width: 400px) {
+        .search-btn { padding: 8px 12px; }
+        .nav-links { gap: 6px; }
+        .logo { font-size: 1rem; }
+    }
+}
